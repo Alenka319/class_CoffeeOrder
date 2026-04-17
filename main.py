@@ -83,8 +83,6 @@ class CoffeeOrder:
 
     @property
     def price(self) -> float:
-        """Рассчитывает итоговую цену напитка."""
-        # Базовая цена с учётом размера
         base_price = self.BASE_PRICES[self.base] * self.SIZE_MULTIPLIERS[self.size]
 
         # Добавки
@@ -97,7 +95,6 @@ class CoffeeOrder:
 
     @property
     def description(self) -> str:
-        """Формирует человекочитаемое описание заказа."""
         parts = [f"{self.size} {self.base}"]
 
         # Молоко, если не none
@@ -127,7 +124,6 @@ class CoffeeOrder:
 if __name__ == "__main__":
     # Проверка работы класса
     try:
-        # Базовый заказ
         order1 = CoffeeOrder(
             base="latte",
             size="medium",
@@ -139,7 +135,6 @@ if __name__ == "__main__":
         print("Заказ 1:", order1)
         print(f"Цена: {order1.price} руб.\n")
 
-        # Минимальный заказ
         order2 = CoffeeOrder(base="espresso", size="small")
         print("Заказ 2:", order2)
         print(f"Цена: {order2.price} руб.\n")
